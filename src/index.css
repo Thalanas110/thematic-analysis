@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary - Deep Indigo */
+    --primary: 234 89% 54%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 234 89% 96%;
+    
+    /* Background & Surfaces */
+    --background: 220 20% 97%;
+    --foreground: 224 71% 4%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    
+    /* Secondary - Slate */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent - Teal */
+    --accent: 172 66% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 172 66% 95%;
+    
+    /* Semantic Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 234 89% 54%;
+    
+    --radius: 0.625rem;
+    
+    /* Theme Coding Colors */
+    --theme-1: 234 89% 74%;
+    --theme-2: 172 66% 60%;
+    --theme-3: 38 92% 60%;
+    --theme-4: 280 65% 60%;
+    --theme-5: 0 84% 70%;
+    --theme-6: 142 71% 55%;
+    --theme-7: 199 89% 58%;
+    --theme-8: 320 70% 60%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 234 89% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 224 71% 4%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 234 89% 54%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(234 89% 54%) 0%, hsl(280 65% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(172 66% 50%) 0%, hsl(199 89% 48%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 97%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(224 71% 4% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(224 71% 4% / 0.1), 0 2px 4px -2px hsl(224 71% 4% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(224 71% 4% / 0.1), 0 4px 6px -4px hsl(224 71% 4% / 0.1);
+    --shadow-glow: 0 0 20px hsl(234 89% 54% / 0.2);
+  }
+
+  .dark {
+    --primary: 234 89% 67%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 234 30% 15%;
+    
+    --background: 224 71% 4%;
+    --foreground: 220 14% 96%;
+    
+    --card: 224 50% 8%;
+    --card-foreground: 220 14% 96%;
+    
+    --popover: 224 50% 8%;
+    --popover-foreground: 220 14% 96%;
+    
+    --secondary: 224 30% 12%;
+    --secondary-foreground: 220 14% 70%;
+    
+    --muted: 224 30% 12%;
+    --muted-foreground: 220 14% 60%;
+    
+    --accent: 172 66% 50%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 172 30% 15%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 224 30% 15%;
+    --input: 224 30% 15%;
+    --ring: 234 89% 67%;
+    
+    --sidebar-background: 224 50% 6%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 234 89% 67%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 30% 12%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 224 30% 15%;
+    --sidebar-ring: 234 89% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+  
+  .font-document {
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 shadow-md;
+  }
+  
+  .theme-highlight {
+    @apply rounded px-0.5 cursor-pointer transition-all duration-200;
+  }
+  
+  .theme-highlight:hover {
+    @apply ring-2 ring-primary/30;
+  }
+  
+  .analysis-panel {
+    @apply h-full overflow-hidden flex flex-col bg-card border-r border-border;
+  }
+  
+  .panel-header {
+    @apply px-4 py-3 border-b border-border bg-secondary/30 flex items-center justify-between;
+  }
+  
+  .panel-content {
+    @apply flex-1 overflow-y-auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
